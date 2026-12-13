@@ -1,0 +1,33 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Rush'n Attack Recomp",
+  "repo": "geekcom/RushnAttackRecomp",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your Rush'n Attack (USA) NES cartridge (.nes).",
+      "help": "The USA cartridge with its iNES header, 131,088 bytes. The game reads it on every start; nothing is copied or changed.",
+      "formats": [{ "type": "file", "extensions": ["nes"] }],
+      "dumps": [
+        { "name": "Rush'n Attack (USA)", "size": 131088, "crc32": "ed2c6a3b" }
+      ]
+    }
+  ],
+  "start": {
+    "program": ["RushnAttackRecomp.exe"],
+    "args": ["{input:game}"]
+  },
+  "saves": ["{install}/saves", "{install}/config.ini"],
+  "folders": {
+    "saves": [{ "path": "{install}/saves" }],
+    "logs": [{ "path": "{install}" }]
+  },
+  "actions": [
+    { "id": "saves", "label": "Open Save States Folder", "open": "saves" }
+  ],
+  "system": {
+    "windows": { "version": "10" }
+  }
+}

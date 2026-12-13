@@ -1,0 +1,25 @@
+# Build output and generated code (never committed)
+build*/
+generated/
+release*/
+dist/
+*.log
+*.pdb
+
+# Local test material
+runs/
+cyc_seeds_new.txt
+
+# Player data and ROMs
+*.nes
+*.fds
+*.sav
+*.cycstate
+saves/
+config.ini
+rom.cfg
+launcher-window.ini
+
+# Tooling caches
+__pycache__/
+*.pyc

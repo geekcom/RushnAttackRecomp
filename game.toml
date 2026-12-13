@@ -1,0 +1,7 @@
+# Rush'n Attack (USA) - NESRecomp configuration
+# Board: UNROM (mapper 2), 128 KiB PRG, 8 KiB CHR RAM.
+
+[game]
+name = "Rush'n Attack"
+output_prefix = "rush-n-attack"
+cycle_accurate = true
