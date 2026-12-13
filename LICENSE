@@ -19,19 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-Scope of this license
-
-This license covers the files authored for this project (rna_host.c,
-CMakeLists.txt, game.toml, cyc_seeds.txt, recomplauncher.json, tools/ and the
-documentation). It does not cover:
-
-- nesrecomp/ and recomp-ui/ (git submodules) and the libraries they include,
-  which are under their own licenses. NESRecomp is under the PolyForm
-  Noncommercial License 1.0.0; recomp-ui and most of the shared libraries are
-  under MIT. Release builds include NESRecomp, so those builds as a whole may
-  only be used and shared noncommercially, on its terms. All of their license
-  texts ship in the licenses/ folder of every release.
-- Rush'n Attack, its program code, graphics, sound and trademarks, which belong
-  to Konami. None of it is in this repository or its releases.

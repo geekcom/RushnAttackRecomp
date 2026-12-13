@@ -87,7 +87,9 @@ save states (**F7**), rewind (**F8**), remapeamento de controle, tela cheia, 2 j
 
 The code written for this project (`rna_host.c`, `CMakeLists.txt`,
 `game.toml`, `cyc_seeds.txt`, `recomplauncher.json`, `tools/`, the docs) is
-under the [MIT License](LICENSE).
+under the [MIT License](LICENSE). It does not cover the submodules below, nor
+Rush'n Attack itself (its code, graphics, sound and trademarks belong to
+Konami, and none of it is in this repository or its releases).
 
 The engine and UI it builds on, [NESRecomp](https://github.com/mstan/nesrecomp)
 and [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui), keep their
