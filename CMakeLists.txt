@@ -3,7 +3,7 @@ project(RushnAttackRecomp C CXX)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
-set(NESRECOMP_GAME_VERSION "0.1.0" CACHE STRING "Game release version")
+set(NESRECOMP_GAME_VERSION "1.1.0" CACHE STRING "Game release version")
 
 set(NESRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/nesrecomp" CACHE PATH "NESRecomp engine checkout")
 set(NESRECOMP_ROM "" CACHE FILEPATH "Rush'n Attack (USA) ROM (not distributed)")
@@ -35,3 +35,12 @@ nesrecomp_add_cycle_game(RushnAttackRecomp
     REGION NTSC
     ${RNA_SEED_ARGS}
     ${RNA_EXTRA_ARGS})
+
+# Recomp Achievements (RecompLauncher). Every call does nothing when the game
+# isn't started by RecompLauncher.
+set(RNA_ACHIEVEMENTS "${CMAKE_CURRENT_SOURCE_DIR}/rl-achievements/sdk")
+if(NOT EXISTS "${RNA_ACHIEVEMENTS}/CMakeLists.txt")
+    message(FATAL_ERROR "rl-achievements is missing: git submodule update --init")
+endif()
+add_subdirectory("${RNA_ACHIEVEMENTS}" rl-achievements)
+target_link_libraries(RushnAttackRecomp PRIVATE rl_achievements)

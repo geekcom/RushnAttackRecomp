@@ -4,3 +4,6 @@
 [submodule "recomp-ui"]
 	path = recomp-ui
 	url = https://github.com/RetroPortingToolKit/recomp-ui.git
+[submodule "rl-achievements"]
+	path = rl-achievements
+	url = https://github.com/elripalda/RecompAchievements.git

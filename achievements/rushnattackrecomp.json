@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "game": "rushnattackrecomp",
+  "source": "events",
+  "versions": ">=1.1.0",
+  "achievements": [
+    {"id": 1, "title": "Boots on the Ground", "description": "Clear stage 1", "points": 5, "type": "progression", "event": "stage1_clear", "icon": "flag:green"},
+    {"id": 2, "title": "Over the Fence", "description": "Clear stage 2", "points": 10, "type": "progression", "event": "stage2_clear", "icon": "flag:green"},
+    {"id": 3, "title": "Supply Lines Cut", "description": "Clear stage 3", "points": 10, "type": "progression", "event": "stage3_clear", "icon": "flag:green"},
+    {"id": 4, "title": "Hangar Breach", "description": "Clear stage 4", "points": 10, "type": "progression", "event": "stage4_clear", "icon": "flag:green"},
+    {"id": 5, "title": "Snowblind", "description": "Clear stage 5", "points": 25, "type": "progression", "event": "stage5_clear", "icon": "mountain:blue"},
+    {"id": 6, "title": "Peace Restored", "description": "Clear stage 6 and finish the mission", "points": 50, "type": "win", "event": "stage6_clear", "icon": "trophy:gold"},
+    {"id": 7, "title": "Shoulder-Fired", "description": "Pick up a bazooka", "points": 5, "event": "weapon_bazooka", "icon": "rocket:orange"},
+    {"id": 8, "title": "Pin Pulled", "description": "Pick up grenades", "points": 5, "event": "weapon_grenades", "icon": "bomb:orange"},
+    {"id": 9, "title": "Fire Starter", "description": "Pick up a flamethrower", "points": 5, "event": "weapon_flamethrower", "icon": "flame:red"},
+    {"id": 10, "title": "Fully Armed", "description": "Pick up all three special weapons in one game", "points": 10, "event": "weapon_all", "icon": "swords:gold"},
+    {"id": 11, "title": "Clean Run", "description": "Clear a stage without losing a life", "points": 10, "event": "stage_no_death", "icon": "shield"},
+    {"id": 12, "title": "Blade Only", "description": "Clear a stage without firing a special weapon", "points": 10, "event": "stage_knife_only", "icon": "sword"},
+    {"id": 13, "title": "By a Thread", "description": "Clear a stage on your last life", "points": 10, "event": "stage_last_life", "icon": "heart"},
+    {"id": 14, "title": "Decorated", "description": "Score 50,000 points", "points": 10, "event": "score_50k", "icon": "medal"},
+    {"id": 15, "title": "Legend of the Front", "description": "Score 100,000 points", "points": 25, "event": "score_100k", "icon": "medal:gold"},
+    {"id": 16, "title": "Ghost Operative", "description": "Clear all six stages in one game without losing a life", "points": 50, "event": "game_no_death", "icon": "ghost:purple"}
+  ],
+  "leaderboards": [
+    {"id": 1, "title": "High Score", "description": "Final score of a game", "format": "score"}
+  ]
+}

@@ -14,4 +14,7 @@ New-Item -ItemType Directory -Force $OutputDirectory | Out-Null
     -BuildDir build_release -Toolchain MSVC -OutputDirectory $OutputDirectory `
     -ArchiveName "RushnAttackRecomp-v$Version-Windows-x64.zip" `
     -AdditionalFiles @{ 'recomplauncher.json' = (Join-Path $root 'recomplauncher.json')
-                        'README.md' = (Join-Path $root 'README.md') }
+                        'README.md' = (Join-Path $root 'README.md')
+                        'licenses/RecompAchievements-LICENSE.txt' = (Join-Path $root 'rl-achievements\LICENSE')
+                        'licenses/rcheevos-LICENSE.txt' = (Join-Path $root 'rl-achievements\sdk\third_party\rcheevos\LICENSE')
+                        'licenses/cJSON-LICENSE.txt' = (Join-Path $root 'rl-achievements\sdk\third_party\cjson\LICENSE') }

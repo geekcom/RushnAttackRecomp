@@ -26,7 +26,7 @@ In the in-game menu, section **"Melhorias"**:
 | Option | Default | What it does |
 |---|---|---|
 | Sem piscar (todos os sprites) — *no flicker* | on | Redraws the background and all 64 sprites without the NES limit of 8 per line. Only the picture changes; the game runs the same. |
-| Vidas infinitas — *infinite lives* | off | Keeps the lives counter (`$054E`) at 3 or more. |
+| Vidas infinitas — *infinite lives* | off | Keeps the lives counter (`$0022`, `$0023` for player 2) at 3 or more while playing. (Fixed in 1.1.0: 1.0.0 watched the wrong address.) |
 | Arma especial infinita — *infinite special weapon* | off | While holding a POW weapon (`$051C` > 0), its ammo stays at 9. It is still lost on death. |
 | Tiro automático (B) — *turbo B* | off | Holding B attacks repeatedly (about 15 times a second). |
 
@@ -36,6 +36,21 @@ Settings live in `config.ini` and states in `saves/`, next to the program.
 
 Command line (for testing): `--no-flicker on|off`, `--infinite-lives on|off`,
 `--infinite-pow on|off`, `--turbo-b on|off`.
+
+## Achievements
+
+Supports **Recomp Achievements** in RecompLauncher: 16 achievements (stages,
+special weapons, no-death and knife-only clears, score) and a high-score
+leaderboard. The set was written for this port; it is not copied from any
+other achievement service. `rna_host.c` watches the game's RAM and reports
+named events; the list that maps them to achievements is
+[`achievements/rushnattackrecomp.json`](achievements/rushnattackrecomp.json).
+
+Unlocks count as **Casual** (not ranked) once infinite lives or infinite
+special weapon is turned on, or a save state is loaded. Outside RecompLauncher
+nothing is sent. To try the list without the launcher:
+`set RL_ACH_TEST=achievements\rushnattackrecomp.json` before starting the game;
+unlocks go to `rl_achievements_test.log`.
 
 ## Build
 
@@ -60,11 +75,13 @@ Headless test build: configure another folder with `-DRNA_HEADLESS=ON` and run
 - `game.toml` — recompiler settings.
 - `cyc_seeds.txt` — code addresses found on test routes, compiled natively
   (anything missing runs in the engine's interpreter, just as correctly).
-- `rna_host.c` — the enhancements.
+- `rna_host.c` — the enhancements, the RAM map and the achievement events.
+- `achievements/rushnattackrecomp.json` — the Recomp Achievements list.
 - `recomplauncher.json` — how RecompLauncher installs and starts the game.
 - `tools/ramscan.py`, `tools/ramfind.py` — RAM address search used to find the counters.
 - `tools/package.ps1` — builds the release zip.
-- `nesrecomp/`, `recomp-ui/` — the engine and its UI, as git submodules.
+- `nesrecomp/`, `recomp-ui/`, `rl-achievements/` — the engine, its UI and the
+  Recomp Achievements SDK, as git submodules.
 
 ---
 
@@ -81,6 +98,10 @@ zip em [Releases](../../releases), descompacte e rode `RushnAttackRecomp.exe`.
 vidas infinitas, arma especial infinita e tiro automático no B. Do motor:
 save states (**F7**), rewind (**F8**), remapeamento de controle, tela cheia, 2 jogadores.
 
+**Conquistas:** 16 conquistas próprias e um placar de recordes no RecompLauncher
+(Recomp Achievements). Com vidas ou arma infinitas ligadas, ou depois de
+carregar um save state, os desbloqueios contam como Casual.
+
 **Compilar:** veja a seção *Build* acima.
 
 ## License
@@ -94,9 +115,12 @@ Konami, and none of it is in this repository or its releases).
 The engine and UI it builds on, [NESRecomp](https://github.com/mstan/nesrecomp)
 and [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui), keep their
 own licenses: NESRecomp is under the PolyForm Noncommercial License 1.0.0,
-recomp-ui under MIT. Release builds include NESRecomp, so a release as a whole
-may only be used and shared noncommercially, on its terms. All license texts
-are in the `licenses/` folder of every release.
+recomp-ui under MIT. The achievements SDK,
+[Recomp Achievements](https://github.com/elripalda/RecompAchievements), is
+under the Recomp Achievements License 1.0 (rcheevos and cJSON inside it are
+MIT). Release builds include NESRecomp, so a release as a whole may only be
+used and shared noncommercially, on its terms. All license texts are in the
+`licenses/` folder of every release.
 
 ## Legal notice
 
