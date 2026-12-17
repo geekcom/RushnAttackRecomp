@@ -46,9 +46,10 @@ the PolyForm Noncommercial License 1.0.0, so release builds are for
 
 ## Legal notice
 
-This repository and its releases contain no ROM, code, graphics or sound from
-the game. Piracy is not supported: use a dump of a cartridge you own. Requests
-for ROMs will be closed.
+This repository contains no ROM and no code, graphics or sound from the game.
+Releases contain a program compiled from a translation of the game's code, but
+no ROM: it only runs with your own copy. Piracy is not supported: use a dump of
+a cartridge you own. Requests for ROMs will be closed.
 
 This is an unofficial fan project, not affiliated with or endorsed by Konami or
 Nintendo. Rush'n Attack is a trademark of Konami; NES is a trademark of
