@@ -298,17 +298,17 @@ static const CycHostOption options[OPT_COUNT] = {
 
 #ifdef CYC_WITH_RECOMP_UI
 static const RecompRuntimeUiItem menu_items[OPT_COUNT] = {
-    { .key = "rna.no_flicker", .section = "Melhorias", .label = "Sem piscar (todos os sprites)",
-      .description = "Desenha todos os sprites, sem o limite de 8 por linha do NES. So muda a imagem.",
+    { .key = "rna.no_flicker", .section = "Enhancements", .label = "No sprite flicker",
+      .description = "Draws every sprite, without the NES limit of 8 per line. Only the picture changes.",
       .type = RECOMP_RUNTIME_UI_BOOL, .minimum = 0, .maximum = 1, .step = 1 },
-    { .key = "rna.infinite_lives", .section = "Melhorias", .label = "Vidas infinitas",
-      .description = "O contador de vidas nunca chega ao fim.",
+    { .key = "rna.infinite_lives", .section = "Enhancements", .label = "Infinite lives",
+      .description = "You never run out of lives. Achievements count as Casual.",
       .type = RECOMP_RUNTIME_UI_BOOL, .minimum = 0, .maximum = 1, .step = 1 },
-    { .key = "rna.infinite_pow", .section = "Melhorias", .label = "Arma especial infinita",
-      .description = "Com uma arma POW na mao, a municao fica em 9. Ela ainda se perde ao morrer.",
+    { .key = "rna.infinite_pow", .section = "Enhancements", .label = "Infinite special weapon",
+      .description = "A weapon you pick up never runs out, but you still lose it when you die. Achievements count as Casual.",
       .type = RECOMP_RUNTIME_UI_BOOL, .minimum = 0, .maximum = 1, .step = 1 },
-    { .key = "rna.turbo_b", .section = "Melhorias", .label = "Tiro automatico (B)",
-      .description = "Segurar B ataca repetidamente com a faca.",
+    { .key = "rna.turbo_b", .section = "Enhancements", .label = "Auto attack",
+      .description = "Hold B to keep attacking with the knife.",
       .type = RECOMP_RUNTIME_UI_BOOL, .minimum = 0, .maximum = 1, .step = 1 },
 };
 
